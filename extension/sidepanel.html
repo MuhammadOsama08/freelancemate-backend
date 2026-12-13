@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FreelanceMate AI</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="mono" aria-hidden="true">FM</span>
+        <div>
+          <div class="brand-name">FreelanceMate</div>
+          <div class="brand-sub">AI proposal studio</div>
+        </div>
+      </div>
+      <button id="mode" class="pill" title="AI status. Click to open Settings">connecting…</button>
+    </header>
+
+    <nav id="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="home" class="active">Job</button>
+      <button role="tab" data-tab="results">Analysis</button>
+      <button role="tab" data-tab="proposal">Proposal</button>
+      <button role="tab" data-tab="history">History</button>
+      <button role="tab" data-tab="profile">Profile</button>
+      <button role="tab" data-tab="settings">Settings</button>
+    </nav>
+
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- JOB INPUT -->
+    <main id="tab-home" class="tab">
+      <h1 class="display">Evaluate a job <em>before</em> you bid.</h1>
+      <p class="lede">Paste a posting or pull it from the page. You get a match score, risk check, smart client questions and a tailored proposal.</p>
+
+      <section id="profileNudge" class="callout" hidden>
+        <div>
+          <strong>Set up your profile first</strong>
+          <p>Upload your CV once and every proposal is written from your real experience.</p>
+        </div>
+        <button id="btnNudge" class="btn gold">Upload CV</button>
+      </section>
+
+      <label for="jobTitle">Job title <span class="opt">optional</span></label>
+      <input id="jobTitle" type="text" maxlength="150" placeholder="e.g. Python developer for a scraping project">
+      <label for="jobText">Job description</label>
+      <textarea id="jobText" rows="10" placeholder="Paste the job description here, or extract it from the current page. You can review and edit it before analysis."></textarea>
+      <div class="meta-row"><span id="jobCount" class="hint">0 characters</span></div>
+      <div class="actions">
+        <button id="btnExtract" class="btn ghost">Extract from page</button>
+        <button id="btnAnalyze" class="btn primary">Analyze job</button>
+      </div>
+      <p class="hint">Extraction reads only the current tab, and only when you click. Nothing is sent to the backend until you press Analyze.</p>
+    </main>
+
+    <!-- ANALYSIS -->
+    <main id="tab-results" class="tab" hidden>
+      <div id="resultsEmpty" class="empty">
+        <div class="empty-mark">◇</div>
+        <p>No analysis yet.</p><span>Go to <b>Job</b> and analyze a posting.</span>
+      </div>
+      <div id="resultsBody" hidden>
+        <section class="card" id="cardSummary"></section>
+        <section class="card" id="cardMatch"></section>
+        <section class="card" id="cardRisk"></section>
+        <section class="card" id="cardQuestions"></section>
+        <div class="actions">
+          <span class="hint" id="savedNote"></span>
+          <button id="btnToProposal" class="btn primary">Write proposal</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- PROPOSAL -->
+    <main id="tab-proposal" class="tab" hidden>
+      <div id="proposalEmpty" class="empty">
+        <div class="empty-mark">◇</div>
+        <p>Nothing to write yet.</p><span>Analyze a job first, then generate a proposal.</span>
+      </div>
+      <div id="proposalBody" hidden>
+        <div class="two">
+          <div>
+            <label for="tone">Tone</label>
+            <select id="tone">
+              <option value="professional">Professional</option>
+              <option value="friendly">Friendly</option>
+              <option value="concise">Concise</option>
+              <option value="confident">Confident</option>
+            </select>
+          </div>
+          <div class="grow">
+            <label for="extra">Extra instructions <span class="opt">optional</span></label>
+            <input id="extra" type="text" maxlength="300" placeholder="e.g. mention I'm available this week">
+          </div>
+        </div>
+        <div class="actions left">
+          <button id="btnGenerate" class="btn primary">Generate proposal</button>
+          <button id="btnRegenerate" class="btn ghost" hidden>Regenerate</button>
+        </div>
+        <label for="proposalText">Proposal <span class="opt">editable</span></label>
+        <textarea id="proposalText" rows="13" placeholder="Your proposal will appear here."></textarea>
+        <div class="meta-row"><span id="wordCount" class="hint">0 words</span></div>
+        <div class="actions">
+          <button id="btnReview" class="btn ghost">Re-evaluate my edits</button>
+          <button id="btnCopy" class="btn gold">Copy</button>
+        </div>
+        <p class="hint">Review and edit before sending. FreelanceMate never submits applications for you.</p>
+        <section class="card" id="cardReview" hidden></section>
+      </div>
+    </main>
+
+    <!-- HISTORY -->
+    <main id="tab-history" class="tab" hidden>
+      <div id="historyStats" class="stats"></div>
+      <div id="historyFilter" class="filter"></div>
+      <div id="historyList"></div>
+      <div id="historyDetail" hidden></div>
+    </main>
+
+    <!-- PROFILE -->
+    <main id="tab-profile" class="tab" hidden>
+      <section class="card cv-card">
+        <h3>Your CV</h3>
+        <p class="hint tight">Upload it once. We read it, fill your profile automatically, and use it as the source of truth for every proposal.</p>
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload CV">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-5"/><path d="m9.5 14.5 2.5-2.5 2.5 2.5"/></svg>
+          <div class="dz-title">Drop your CV here, or <u>browse</u></div>
+          <div class="dz-sub">PDF, DOCX or TXT · up to 5 MB</div>
+        </div>
+        <input id="cvFile" type="file" accept=".pdf,.docx,.txt,.md" hidden>
+        <div id="cvChip" class="cv-chip" hidden>
+          <span class="cv-ico">✓</span>
+          <div class="grow"><div id="cvName" class="cv-name"></div><div id="cvMeta" class="hint tight"></div></div>
+          <button id="btnReplaceCv" class="btn ghost sm">Replace</button>
+          <button id="btnRemoveCv" class="btn ghost sm danger">Remove</button>
+        </div>
+        <p class="hint tight">Your CV text is sent to your own backend and to the AI provider you configured, to read it and write proposals.</p>
+      </section>
+
+      <div id="dirty" class="dirty" hidden>Unsaved changes. Review the fields below, then press <b>Save profile</b>.</div>
+
+      <h2 class="section">Identity</h2>
+      <label for="pName">Full name <span class="req">required</span></label><input id="pName" maxlength="100" autocomplete="name">
+      <div class="two">
+        <div class="grow"><label for="pEmail">Email</label><input id="pEmail" type="email" maxlength="200" autocomplete="email"></div>
+        <div class="grow"><label for="pHeadline">Headline</label><input id="pHeadline" maxlength="200" placeholder="e.g. Full-stack developer"></div>
+      </div>
+
+      <h2 class="section">Skills</h2>
+      <div class="skill-add">
+        <input id="skillName" maxlength="60" placeholder="Add a skill, e.g. Python">
+        <select id="skillLevel"><option>beginner</option><option selected>intermediate</option><option>advanced</option><option>expert</option></select>
+        <button id="btnAddSkill" class="btn ghost">Add</button>
+      </div>
+      <div id="skillChips" class="chips"></div>
+
+      <h2 class="section">Background</h2>
+      <label for="pExperience">Experience</label><textarea id="pExperience" rows="5" maxlength="4000" placeholder="Only real experience. Proposals are written from this."></textarea>
+      <label for="pEducation">Education</label><textarea id="pEducation" rows="2" maxlength="2000"></textarea>
+      <label for="pPortfolio">Portfolio / projects</label><textarea id="pPortfolio" rows="4" maxlength="4000"></textarea>
+      <label for="pLinks">Project links <span class="opt">one per line</span></label><textarea id="pLinks" rows="3"></textarea>
+
+      <div class="savebar"><button id="btnSaveProfile" class="btn primary wide">Save profile</button></div>
+    </main>
+
+    <!-- SETTINGS -->
+    <main id="tab-settings" class="tab" hidden>
+      <h2 class="section first">AI engines</h2>
+      <p class="hint tight">Gemini and Groq run on your backend. If the first one fails or is rate limited, the next takes over automatically.</p>
+      <div id="providerList" class="providers"></div>
+      <div class="actions left">
+        <button id="btnTestAI" class="btn ghost">Test AI connection</button>
+      </div>
+      <div id="aiTestResult" class="test-result" hidden></div>
+      <details class="howto">
+        <summary>How to add your API keys</summary>
+        <ol>
+          <li>Open <code>backend/.env</code> (copy it from <code>.env.example</code>).</li>
+          <li>Paste <code>GEMINI_API_KEY=…</code> and/or <code>GROQ_API_KEY=…</code>.</li>
+          <li>Restart the backend, then press <b>Test AI connection</b>.</li>
+        </ol>
+        <p class="hint tight">Keys stay on the backend and are never stored in this extension.</p>
+      </details>
+
+      <h2 class="section">Connection</h2>
+      <label for="apiUrl">Backend URL</label>
+      <input id="apiUrl" placeholder="http://localhost:8000">
+      <p class="hint">Use HTTPS in deployment.</p>
+      <div class="actions left">
+        <button id="btnSaveSettings" class="btn primary">Save</button>
+        <button id="btnTest" class="btn ghost">Test connection</button>
+      </div>
+      <p id="testResult" class="hint"></p>
+
+      <h2 class="section">Appearance</h2>
+      <div class="seg" id="themeSeg" role="group" aria-label="Theme">
+        <button data-theme-v="auto" class="active">Auto</button>
+        <button data-theme-v="light">Ivory</button>
+        <button data-theme-v="dark">Midnight</button>
+      </div>
+    </main>
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

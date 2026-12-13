@@ -1,0 +1,15 @@
+FreelanceMate AI - quick start (Windows)
+
+1. Install Python 3.10+ from https://www.python.org/downloads/ (tick "Add python.exe to PATH").
+2. Get a FREE key (you need only one):
+   Groq   : https://console.groq.com/keys
+   Gemini : https://aistudio.google.com/apikey
+3. Double-click 1-SETUP.bat, paste your key in Notepad (e.g. GROQ_API_KEY=gsk_...), save, close.
+4. Double-click 2-START.bat and keep that window open whenever you use the extension.
+5. In Chrome or Edge open chrome://extensions (or edge://extensions), turn on Developer mode,
+   click "Load unpacked" and choose the "extension" folder. Pin the FM icon and click it.
+6. In the panel: Settings -> "Test AI connection" (should show a tick), then Profile -> drop your CV -> Save profile.
+7. Open a job page, click the FM icon -> "Extract from page" -> "Analyze job" -> "Write proposal".
+   If Edge/Chrome asks for permission to read the page, click Allow.
+
+Your CV and data stay on your own computer. Always read and edit a proposal before sending it.

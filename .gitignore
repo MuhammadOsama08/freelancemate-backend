@@ -1,0 +1,11 @@
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/freelancemate.db
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.pyc
+backend/**.pyc
+*.log
+.DS_Store
+Thumbs.db
